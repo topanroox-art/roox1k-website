@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROX 1K — Pusat Teknologi</title>
+<style>
+:root{--bg:#050b18;--panel:#0b1730;--cyan:#39d9ff;--blue:#1677ff;--muted:#a9bad4;--line:#18345c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 10%,#102d58 0,transparent 34%),radial-gradient(circle at 85% 75%,#092c45 0,transparent 32%),var(--bg);color:#f4f8ff;min-height:100vh}
+button,input,textarea{font:inherit}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px}.login-card{width:min(440px,100%);text-align:center;padding:32px 26px;background:#09152beF;border:1px solid #1e5682;border-radius:24px;box-shadow:0 0 45px #0879ad33}
+.logo{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 16px #19caff88);margin-bottom:8px}.login-card h1{letter-spacing:5px;margin:8px 0;color:#fff}.glow{color:var(--cyan);text-shadow:0 0 18px #1bcaff88}.muted{color:var(--muted);line-height:1.6}
+input,textarea{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #244b73;background:#061023;color:white;outline:none;margin:7px 0}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39d9ff20}
+.btn{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(100deg,#0877ee,#14b9d9);color:white;font-weight:bold;cursor:pointer;box-shadow:0 7px 22px #0877ee33}.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}.btn.secondary{background:#102644;border:1px solid #28527c;box-shadow:none}.btn.danger{background:#512238;border:1px solid #8a385c;box-shadow:none}
+.login-card .btn{width:100%;margin-top:10px}.small{font-size:12px;color:#8ea7c8;margin-top:15px}
+header{position:sticky;top:0;z-index:5;background:#050d1bed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px}.brand img{width:42px;height:42px}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button{background:transparent;border:1px solid transparent;color:#c7d8ee;padding:9px 11px;border-radius:9px;cursor:pointer}nav button:hover,nav button.active{border-color:#1d668f;background:#0c2340;color:var(--cyan)}
+main{max-width:1120px;margin:0 auto;padding:30px 20px 70px}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px;padding:28px 0 35px}.hero h2{font-size:clamp(30px,5vw,52px);margin:0 0 12px;line-height:1.08}.hero p{color:var(--muted);line-height:1.7}.hero-art{width:100%;max-width:390px;justify-self:center;filter:drop-shadow(0 0 25px #079dd855);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}.section-title{margin:22px 0 15px;font-size:25px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:linear-gradient(145deg,#0c1d39,#081326);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 10px 28px #0003}.card h3{margin:0 0 8px;color:#eaf7ff}.card p{color:var(--muted);line-height:1.55;font-size:14px}.card a{color:var(--cyan);text-decoration:none}.tag{display:inline-block;font-size:11px;color:#8deaff;border:1px solid #1c6585;padding:5px 8px;border-radius:20px;margin-bottom:10px}
+.page{display:none}.page.active{display:block}.rom-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.rom-item{display:flex;justify-content:space-between;align-items:center;gap:15px}.rom-item .actions{display:flex;gap:8px;flex-wrap:wrap}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #285078;border-radius:14px}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:18px;z-index:10}.modal-box{width:min(500px,100%);background:#09172d;border:1px solid #28638b;border-radius:18px;padding:22px}.modal-box h3{margin-top:0}.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}
+footer{text-align:center;color:#7892b4;border-top:1px solid var(--line);padding:22px;font-size:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center}.hero-art{max-width:260px;grid-row:1}.nav{justify-content:center}.brand{width:100%;justify-content:center}nav{justify-content:center}.rom-item{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-wrap">
+ <div class="login-card">
+  <img class="logo" src="rox-logo.svg" alt="Logo jaringan ROX 1K">
+  <h1>ROX <span class="glow">1K</span></h1>
+  <p class="muted" id="loginMessage">Selamat datang di website ROX 1K. Masukkan kata sandi untuk melanjutkan.</p>
+  <form id="loginForm">
+   <input id="password" type="password" placeholder="Kata sandi ROX 1K" autocomplete="current-password" required>
+   <input id="confirmPassword" class="hidden" type="password" placeholder="Ulangi kata sandi" autocomplete="new-password">
+   <button class="btn" id="loginButton" type="submit">Masuk ke Website</button>
+  </form>
+  <p class="small">Akses lokal di browser perangkat ini.</p>
+  <p id="loginError" class="small" style="color:#ff8da8"></p>
+ </div>
+</section>
+<div id="site" class="hidden">
+<header><div class="nav">
+ <div class="brand"><img src="rox-logo.svg" alt=""> ROX <span class="glow">1K</span></div>
+ <nav>
+  <button class="active" data-page="home">Beranda</button>
+  <button data-page="download">Download</button>
+  <button data-page="links">Link Saya</button>
+  <button data-page="twrp">TWRP</button>
+  <button data-page="rom">Custom ROM</button>
+  <button data-page="tutorial">Tutorial MikroTik</button>
+  <button data-page="network">Password Network</button>
+  <button id="logout">Keluar</button>
+ </nav>
+</div></header>
+<main>
+ <section id="home" class="page active">
+  <div class="hero">
+   <div><span class="tag">TECHNOLOGY • NETWORK • PROJECT</span><h2>Selamat datang di <span class="glow">ROX 1K</span></h2>
+   <p>Tempat berbagi proyek teknologi, jaringan, perangkat Android, dan pembelajaran. Jelajahi fitur-fitur ROX 1K di bawah ini.</p>
+   </div><img class="hero-art" src="rox-project.svg" alt="Ilustrasi proyek teknologi dan jaringan">
+  </div>
+  <h2 class="section-title">Ini adalah Proyek Kami</h2>
+  <div class="grid">
+   <article class="card"><span class="tag">NETWORK</span><h3>Proyek Jaringan</h3><p>Catatan dan pembelajaran router, MikroTik, Wi-Fi, serta jaringan internet.</p></article>
+   <article class="card"><span class="tag">ANDROID</span><h3>Proyek Android</h3><p>Kumpulan referensi TWRP dan Custom ROM untuk pembelajaran perangkat.</p></article>
+   <article class="card"><span class="tag">ELECTRONICS</span><h3>Belajar Listrik</h3><p>Dokumentasi pembelajaran komponen elektronik dan instalasi dasar.</p></article>
+  </div>
+ </section>
+ <section id="download" class="page"><h2 class="section-title">Download</h2><div class="grid">
+  <article class="card"><span class="tag">MIKROTIK</span><h3>WinBox</h3><p>Halaman resmi unduhan WinBox dari MikroTik.</p><a href="https://mikrotik.com/download" target="_blank" rel="noopener">Buka halaman download ↗</a></article>
+  <article class="card"><span class="tag">TOOLS</span><h3>Peralatan & Referensi</h3><p>Tambahkan tautan unduhan milikmu melalui menu Link Saya.</p></article>
+ </div></section>
+ <section id="links" class="page"><h2 class="section-title">Link Saya</h2><div class="card"><p>Tempat menyimpan tautan website atau media sosial milikmu. Fitur pengelolaan link dapat ditambahkan berikutnya.</p></div></section>
+ <section id="twrp" class="page"><h2 class="section-title">TWRP</h2><div class="card"><h3>Team Win Recovery Project</h3><p>Referensi resmi TWRP.</p><a href="https://twrp.me/" target="_blank" rel="noopener">Buka website TWRP ↗</a></div></section>
+ <section id="rom" class="page">
+  <div class="rom-head"><div><h2 class="section-title">Custom ROM</h2><p class="muted">Simpan dan kelola tautan Custom ROM kamu.</p></div><button class="btn" id="addRom">＋ Tambah Link Baru</button></div>
+  <div id="romList" class="grid"></div>
+ </section>
+ <section id="tutorial" class="page"><h2 class="section-title">Tutorial MikroTik</h2><div class="card"><h3>Dokumentasi MikroTik</h3><p>Referensi resmi untuk belajar konfigurasi MikroTik.</p><a href="https://help.mikrotik.com/docs/" target="_blank" rel="noopener">Buka dokumentasi ↗</a></div></section>
+ <section id="network" class="page"><h2 class="section-title">Password Network</h2><div class="card"><p>Bagian ini bisa digunakan untuk catatan informasi jaringan yang aman. Jangan masukkan kata sandi Wi-Fi atau akun pribadi di website publik.</p></div></section>
+
+ <section id="allFeatureLinks" class="card" style="margin-top:28px">
+  <div class="rom-head">
+   <div><h2 class="section-title" style="margin:0">Link Tambahan untuk Fitur Ini</h2><p class="muted">Tambahkan link baru sesuai halaman yang sedang kamu buka.</p></div>
+   <button class="btn" id="addFeatureLink">＋ Tambah Link Baru</button>
+  </div>
+  <div id="featureLinkList" class="grid" style="margin-top:16px"></div>
+ </section>
+
+</main><footer>© 2026 ROX 1K • Website proyek teknologi dan jaringan</footer>
+</div>
+
+<div id="featureLinkModal" class="modal hidden"><div class="modal-box">
+ <h3>Tambah Link Baru</h3>
+ <form id="featureLinkForm">
+  <input id="featureLinkName" placeholder="Nama link / judul" required maxlength="70">
+  <textarea id="featureLinkDesc" placeholder="Keterangan singkat (opsional)" rows="3" maxlength="220"></textarea>
+  <input id="featureLinkUrl" type="url" placeholder="https://contoh.com" required>
+  <div class="form-actions"><button type="button" class="btn secondary" id="cancelFeatureLink">Batal</button><button class="btn" type="submit">Simpan Link</button></div>
+ </form>
+</div></div>
+
+<div id="romModal" class="modal hidden"><div class="modal-box">
+ <h3 id="modalTitle">Tambah Link Custom ROM</h3>
+ <form id="romForm">
+  <input id="romName" placeholder="Nama Custom ROM" required maxlength="70">
+  <textarea id="romDesc" placeholder="Keterangan singkat (opsional)" rows="3" maxlength="220"></textarea>
+  <input id="romUrl" type="url" placeholder="https://contoh.com/download" required>
+  <div class="form-actions"><button type="button" class="btn secondary" id="cancelRom">Batal</button><button class="btn" type="submit">Simpan Link</button></div>
+ </form>
+</div></div>
+<script>
+const PASS_KEY='rox1k_local_password_v2', ROM_KEY='rox1k_custom_rom_links_v1';
+const loginScreen=document.getElementById('loginScreen'),site=document.getElementById('site'),loginForm=document.getElementById('loginForm');
+const confirmPassword=document.getElementById('confirmPassword'),loginMessage=document.getElementById('loginMessage'),loginButton=document.getElementById('loginButton');
+let isSetup=!localStorage.getItem(PASS_KEY);
+function showLoginMode(){isSetup=!localStorage.getItem(PASS_KEY);confirmPassword.classList.toggle('hidden',!isSetup);loginMessage.textContent=isSetup?'Buat kata sandi untuk website ROX 1K. Kata sandi ini disimpan di browser perangkat ini.':'Selamat datang kembali di ROX 1K. Masukkan kata sandi untuk melanjutkan.';loginButton.textContent=isSetup?'Simpan Kata Sandi':'Masuk ke Website';}
+function enterSite(){loginScreen.classList.add('hidden');site.classList.remove('hidden');renderRoms();renderFeatureLinks();}
+showLoginMode();
+loginForm.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('password').value;const err=document.getElementById('loginError');err.textContent='';
+ if(isSetup){if(p.length<4){err.textContent='Kata sandi minimal 4 karakter.';return;}if(p!==confirmPassword.value){err.textContent='Kata sandi dan pengulangan belum sama.';return;}localStorage.setItem(PASS_KEY,p);enterSite();}
+ else if(p===localStorage.getItem(PASS_KEY)){enterSite();}else{err.textContent='Kata sandi salah. Coba lagi.';}
+});
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');renderFeatureLinks();}));
+document.getElementById('logout').addEventListener('click',()=>{site.classList.add('hidden');loginScreen.classList.remove('hidden');loginForm.reset();document.getElementById('loginError').textContent='';showLoginMode();});
+const modal=document.getElementById('romModal'),romForm=document.getElementById('romForm');
+document.getElementById('addRom').addEventListener('click',()=>{romForm.reset();modal.classList.remove('hidden');});
+document.getElementById('cancelRom').addEventListener('click',()=>modal.classList.add('hidden'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.add('hidden');});
+function getRoms(){try{return JSON.parse(localStorage.getItem(ROM_KEY)||'[]')}catch{return []}}
+function renderRoms(){const list=document.getElementById('romList');const roms=getRoms();list.innerHTML='';if(!roms.length){list.innerHTML='<div class="empty">Belum ada link Custom ROM. Tekan “Tambah Link Baru” untuk menambahkan link pertama.</div>';return;}
+ roms.forEach((r,i)=>{const card=document.createElement('article');card.className='card rom-item';const info=document.createElement('div');const tag=document.createElement('span');tag.className='tag';tag.textContent='CUSTOM ROM';const h=document.createElement('h3');h.textContent=r.name;const p=document.createElement('p');p.textContent=r.desc||'Tidak ada keterangan.';info.append(tag,h,p);const actions=document.createElement('div');actions.className='actions';const a=document.createElement('a');a.className='btn';a.textContent='Download / Buka';a.href=r.url;a.target='_blank';a.rel='noopener';const del=document.createElement('button');del.className='btn danger';del.textContent='Hapus';del.addEventListener('click',()=>{if(confirm('Hapus link '+r.name+'?')){const updated=getRoms();updated.splice(i,1);localStorage.setItem(ROM_KEY,JSON.stringify(updated));renderRoms();}});actions.append(a,del);card.append(info,actions);list.append(card);});
+}
+
+// Link tambahan untuk semua menu. Data disimpan terpisah berdasarkan halaman.
+const featureLinkModal=document.getElementById('featureLinkModal');
+const featureLinkForm=document.getElementById('featureLinkForm');
+const featureLinkList=document.getElementById('featureLinkList');
+const featureLinkKey=page=>'rox1k_extra_links_'+page;
+function currentPage(){const active=document.querySelector('.page.active');return active?active.id:'home';}
+function readFeatureLinks(page){try{return JSON.parse(localStorage.getItem(featureLinkKey(page))||'[]')}catch{return []}}
+function renderFeatureLinks(){
+ const page=currentPage(),items=readFeatureLinks(page);featureLinkList.innerHTML='';
+ if(!items.length){featureLinkList.innerHTML='<div class="empty">Belum ada link tambahan untuk halaman ini. Tekan “Tambah Link Baru” untuk menambahkan.</div>';return;}
+ items.forEach((item,index)=>{
+  const card=document.createElement('article');card.className='card rom-item';
+  const info=document.createElement('div');const tag=document.createElement('span');tag.className='tag';tag.textContent='LINK TAMBAHAN';
+  const title=document.createElement('h3');title.textContent=item.name;
+  const desc=document.createElement('p');desc.textContent=item.desc||'Tidak ada keterangan.';
+  info.append(tag,title,desc);
+  const actions=document.createElement('div');actions.className='actions';
+  const open=document.createElement('a');open.className='btn';open.textContent='Buka Link';open.href=item.url;open.target='_blank';open.rel='noopener';
+  const remove=document.createElement('button');remove.className='btn danger';remove.textContent='Hapus';
+  remove.addEventListener('click',()=>{if(confirm('Hapus link '+item.name+'?')){const fresh=readFeatureLinks(page);fresh.splice(index,1);localStorage.setItem(featureLinkKey(page),JSON.stringify(fresh));renderFeatureLinks();}});
+  actions.append(open,remove);card.append(info,actions);featureLinkList.append(card);
+ });
+}
+document.getElementById('addFeatureLink').addEventListener('click',()=>{featureLinkForm.reset();featureLinkModal.classList.remove('hidden');});
+document.getElementById('cancelFeatureLink').addEventListener('click',()=>featureLinkModal.classList.add('hidden'));
+featureLinkModal.addEventListener('click',e=>{if(e.target===featureLinkModal)featureLinkModal.classList.add('hidden');});
+featureLinkForm.addEventListener('submit',e=>{
+ e.preventDefault();const name=document.getElementById('featureLinkName').value.trim();
+ const desc=document.getElementById('featureLinkDesc').value.trim();const url=document.getElementById('featureLinkUrl').value.trim();
+ try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error();}catch{alert('Masukkan link valid yang diawali http:// atau https://');return;}
+ const page=currentPage(),items=readFeatureLinks(page);items.push({name,desc,url});localStorage.setItem(featureLinkKey(page),JSON.stringify(items));
+ featureLinkModal.classList.add('hidden');renderFeatureLinks();
+});
+
+romForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('romName').value.trim(),desc=document.getElementById('romDesc').value.trim(),url=document.getElementById('romUrl').value.trim();try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error();}catch{alert('Masukkan link yang valid dan diawali https:// atau http://');return;}const roms=getRoms();roms.push({name,desc,url});localStorage.setItem(ROM_KEY,JSON.stringify(roms));modal.classList.add('hidden');renderRoms();});
+</script>
+</body></html>

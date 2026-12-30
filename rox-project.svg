@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39e4ff"/><stop offset="1" stop-color="#1264ff"/></linearGradient></defs>
+<circle cx="260" cy="190" r="165" fill="#0a2343" stroke="#176d9d" stroke-width="2"/>
+<g fill="none" stroke="url(#a)" stroke-width="5" opacity=".8"><path d="M75 195H445M260 25V360M125 85L395 300M395 85L125 300"/></g>
+<rect x="155" y="105" width="210" height="155" rx="18" fill="#071326" stroke="#45dfff" stroke-width="5"/>
+<rect x="174" y="125" width="172" height="112" rx="8" fill="#0d3155"/>
+<path d="M198 190q62-60 124 0M218 207q42-39 84 0" fill="none" stroke="#55eaff" stroke-width="8" stroke-linecap="round"/>
+<circle cx="260" cy="221" r="6" fill="#55eaff"/>
+<path d="M220 277h80l18 20H202z" fill="url(#a)"/>
+<g fill="#45dcff"><circle cx="95" cy="112" r="8"/><circle cx="425" cy="270" r="8"/><circle cx="110" cy="300" r="6"/><circle cx="405" cy="92" r="6"/></g>
+<g fill="none" stroke="#2dbbff" stroke-width="3"><path d="M95 112h50l20 20"/><path d="M425 270h-42l-18-18"/><path d="M110 300h48l20-20"/></g>
+<text x="260" y="350" text-anchor="middle" fill="#dffaff" font-family="Arial" font-weight="bold" font-size="24" letter-spacing="5">OUR PROJECT</text>
+</svg>
